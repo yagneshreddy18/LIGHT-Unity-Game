@@ -1,0 +1,2002 @@
+
+
+===== PAGE 1 =====
+  
+I 
+Stealth-inspired Puzzle Exploration Game 
+ 
+A PROJECT REPORT 
+                                                               Submitted by 
+ Vattigunta Yagnesh Reddy (24BCG80001) 
+Sukhmanjit Singh (24BCG80003) 
+Utkarsh Yadav (23BCG10001) 
+ 
+in partial fulfillment for the award of the degree of 
+Bachelor of Engineering (B.E.) 
+in 
+Computer Science Engineering (Graphics and Gaming) 
+ 
+ 
+ 
+Chandigarh University 
+April 2026 
+  
+
+
+===== PAGE 2 =====
+  
+II 
+ 
+ 
+BONAFIDE CERTIFICATE 
+Certified that this project report titled "Stealth-inspired Puzzle Exploration 
+Game" is the Bonafide work of Vattigunta Yagnesh Reddy (24BCG80001), 
+Sukhmanjit Singh (24BCG80003), and Utkarsh Yadav (23BCG10001), who 
+carried out the project work under the supervision of Dr. Pramod Vishwakarma 
+at Chandigarh University. 
+ 
+          
+       Signature                                                                                  Signature   
+ Name: Aman Kaushik                                          Name: Pramod Vishwakarma 
+ Head of Department                                                      Supervisor 
+ AIT-CSE                                                                       CSE-APEX 
+ 
+Date: ___________ 
+Submitted for the project viva-voce examination held on 
+ 
+INTERNAL EXAMINER                                           EXTERNAL EXAMINER 
+ 
+
+
+===== PAGE 3 =====
+  
+III 
+ACKNOWLEDGEMENT 
+ 
+We express sincere gratitude to our supervisor, Dr. Pramod Vishwakarma, for 
+constant encouragement, technical direction, and timely feedback throughout the 
+development of this project. His observations helped us refine the work from a 
+basic exploration prototype into a more structured stealth-oriented design where 
+light, darkness, suspense, defensive play, and room progression work together as 
+a single gameplay loop. 
+We are equally thankful to the Head of the Department, faculty members, and 
+Chandigarh University for providing the infrastructure, software access, and 
+academic environment needed to conceptualize, prototype, refine, and document 
+the project. The institutional support made it possible to test different interaction 
+designs, compare alternatives, and complete the work in a disciplined manner. 
+We also acknowledge the contribution of our classmates, friends, and play-test 
+participants who reviewed the game, pointed out confusion points, and suggested 
+improvements in navigation, objective clarity, and pacing. Their practical 
+feedback influenced both the in-game guidance system and the overall 
+presentation of the report. 
+
+===== PAGE 4 =====
+  
+IV 
+TABLE OF CONTENTS 
+ 
+Acknowledgement .............................................................................................................. III 
+Table Of Contents .............................................................................................................. IV 
+List of Figures ..................................................................................................................... V 
+List of Tables ...................................................................................................................... VI 
+Abstract ............................................................................................................................. VII 
+Graphical Abstract ........................................................................................................... VIII 
+Abbreviations ...................................................................................................................... X 
+Chapter 1: Introduction ........................................................................................................ 1 
+Chapter 2: Literature Survey ................................................................................................ 6 
+Chapter 3: Design Flow / Process ...................................................................................... 11 
+Chapter 4: Results Analysis and Validation ....................................................................... 23 
+Chapter 5: Conclusion and Future Work ............................................................................ 30 
+References .......................................................................................................................... 32 
+Appendix A: User Manual ................................................................................................. 33 
+Appendix B: Asset and Module Inventory ......................................................................... 36 
+Appendix C: Selected Source Code Listings ..................................................................... 39 
+Achievements ..................................................................................................................... 61 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 5 =====
+  
+V 
+                                      LIST OF FIGURES 
+Figure 1.1: Bright corridor environment showing the sci-fi room layout used in the 
+prototype 
+Figure 1.2: Secondary room perspective showing corridor depth and navigation path 
+Figure 3.1: Low-light gameplay state after power cut, highlighting suspense-driven 
+visibility reduction 
+Figure 3.2: In-game room view with interactable area and objective text prompt 
+Figure 4.1: Screenshot used for visual validation of room readability and path visibility 
+Figure 4.2: Screenshot used for validating suspense and mood during the dark phase 
+Figure 4.3: Enemy encounter scene showing hostile entity placement and visibility 
+conditions. 
+Figure 4.4: Lights control panel interaction view with illumination coverage across the 
+room. 
+Figure 4.5: Final gameplay area showing patrol paths and end-phase environment setup. 
+  
+
+===== PAGE 6 =====
+  
+VI 
+LIST OF TABLES 
+Table 1.1: Problem statement, objectives, and expected learning outcomes 
+Table 2.1: Literature themes and relevance to the proposed game 
+Table 3.1: Functional requirements of the game system 
+Table 3.2: Non-functional requirements and design constraints 
+Table 3.3: Comparison of alternative design approaches 
+Table 4.1: Functional test cases and observed outputs 
+Table 4.2: Validation criteria and status summary 
+Table A.1: User controls and interactions 
+Table B.1: Major scripts and responsibilities 
+  
+
+===== PAGE 7 =====
+  
+VII 
+                                                  ABSTRACT 
+This project report presents the design and development of Stealth-inspired Puzzle Exploration 
+Game, a first-person puzzle exploration game created in Unity. The core gameplay mechanic 
+is built around the controlled transition between illuminated and dark room states. When the 
+player cuts power using an in-game panel, the environment changes from a safe navigable 
+space into a puzzle state in which hidden keys, locked door logic, and suspense elements 
+become active. The player must understand these lighting transitions to collect keys, open 
+doors with matching conditions, survive enemy pressure, and finally retrieve the hidden intel 
+that completes the mission. 
+The project is structured around staged gameplay progression. In the opening room, the player 
+learns the central mechanic by switching off the lights and revealing a hidden key. In the next 
+stage, the player applies the same logic with increased complexity by obtaining multiple keys 
+and interacting with a door that requires more than one condition to be satisfied. The final stage 
+extends the mechanic by making the final access route visible only after the room reaches a 
+controlled dark state, thereby connecting observation, timing, and progression into a single 
+system. 
+The objective of the project is not merely to create a navigable prototype, but to demonstrate 
+how lighting can become a gameplay controller rather than a decorative visual effect. The 
+report therefore documents the game concept, literature background, requirement analysis, 
+design process, module architecture, Unity implementation, testing approach, results analysis, 
+limitations, and future scope. The project shows how a compact first-person game can combine 
+environmental interaction, state-driven puzzles, UI guidance, and enemy behavior into an 
+immersive and academically relevant game development case study. 
+  
+
+===== PAGE 8 =====
+  
+VIII 
+GRAPHICAL ABSTRACT 
+The gameplay loop of the proposed system may be summarized as follows: the player enters a 
+room, identifies the light control panel, triggers a power cut, observes new objects or doors 
+that appear only in darkness, collects the required keys, and then returns to the appropriate 
+door to continue progression. This process is repeated with increased complexity until the final 
+intel is revealed and collected. The graphical sequence below is represented using actual 
+development screenshots from the Unity prototype. 
+ 
+Figure G.1: Development screenshot supporting the graphical abstract. 
+ 
+Figure G.2: Development screenshot supporting the graphical abstract. 
+
+
+===== PAGE 9 =====
+  
+IX 
+The graphical abstract highlights three design intentions. First, room readability must remain 
+clear enough for exploration while still feeling mysterious. Second, light transitions must 
+signal gameplay state changes rather than operate as random visual events. Third, the final 
+objective must feel earned through layered progression instead of appearing as a disconnected 
+end condition. 
+  
+
+===== PAGE 10 =====
+  
+X 
+ABBREVIATIONS 
+ FPS: First-Person System / First-Person Style Gameplay 
+ UI: User Interface 
+ UX: User Experience 
+ NPC: Non-Player Character 
+ SFX: Sound Effects 
+ QA: Quality Assurance 
+ URP: Universal Render Pipeline 
+ AI: Artificial Intelligence 
+ NavMesh: Navigation Mesh used for pathfinding in Unity 
+ TMP: TextMeshPro 
+ 
+
+===== PAGE 11 =====
+  
+1 
+ 
+CHAPTER 1 
+INTRODUCTION 
+1.1 Background of the Project 
+Game development projects are often evaluated not only by visual quality but also by the 
+clarity of the gameplay loop that connects player actions to meaningful outcomes. In puzzle 
+exploration games, the most memorable experiences usually emerge when the environment 
+itself becomes part of the puzzle. Instead of treating rooms, lights, doors, and props as static 
+scenery, developers can turn them into systems that communicate rules, tension, and 
+progression. This project follows that philosophy by converting the room lighting state into the 
+key controller of player advancement. 
+The proposed game belongs to the first-person puzzle exploration genre. The player 
+experiences the environment through a direct viewpoint, which increases immersion and 
+strengthens the emotional impact of darkness, narrow passages, and glowing objectives. The 
+decision to use first-person perspective is especially relevant for a light-based game because 
+visibility, uncertainty, and orientation strongly affect moment-to-moment decision making. 
+Within this background, the project explores a simple but expandable idea: keys and 
+progression cues become available only when the lights are turned off. This mechanic 
+transforms darkness from a passive aesthetic into a rule-driven interaction state. Rather than 
+hiding gameplay behind menus or explicit puzzle boards, the game embeds its logic directly 
+into room traversal. 
+1.2 Motivation 
+The motivation for the project came from the observation that many student game prototypes 
+use conventional collect-and-open mechanics without a central unifying interaction. By linking 
+keys, lights, doors, and progression under one mechanic, the team aimed to create a game 
+concept that is understandable for players, manageable for student implementation, and rich 
+enough for technical explanation in a project report. 
+
+===== PAGE 12 =====
+  
+2 
+Another motivating factor was the desire to create an atmosphere of suspense without relying 
+on highly complex combat systems or cinematic cutscenes. By controlling light visibility, 
+restricted access, glowing indicators, and staged objectives, the project achieves tension using 
+systems that are implementable in Unity with a clear modular structure. This balance makes 
+the project suitable for academic evaluation because each feature can be traced to a design 
+decision and corresponding script implementation. 
+1.3 Problem Statement 
+The problem addressed by this project is how to design a small-scale first-person game in 
+which progression feels engaging, meaningful, and increasingly challenging while remaining 
+technically feasible for a student team. A simple sequence of keys and doors is easy to 
+implement but can become repetitive if each action feels identical. Therefore, the challenge is 
+to create a progression model where repeated interactions still feel fresh because the 
+environmental state changes the interpretation of the room. 
+The project also addresses the communication problem between game systems and player 
+understanding. If objectives are unclear, players may wander without purpose. If instructions 
+are too explicit, suspense is lost. The game therefore introduces a guided objective text system, 
+glowing visual cues, and room-based escalation so that the player remains informed without 
+removing the sense of discovery. 
+1.4 Objectives of the Project 
+The primary objective is to design and implement a first-person exploration game in which 
+room lights directly control the availability of keys, doors, and progression. The secondary 
+objective is to increase challenge gradually across multiple rooms so that the player first learns 
+the mechanic, then applies it under more demanding conditions, and finally uses it to uncover 
+the final intel. 
+A third objective is to demonstrate a clean modular implementation in Unity. Systems such as 
+player movement, inventory, door control, light switching, room state management, health, 
+and enemy AI are separated into scripts that can be explained independently. This design 
+approach improves maintainability and makes the project suitable for academic reporting and 
+future expansion. 
+
+===== PAGE 13 =====
+  
+3 
+1.5 Scope of the Project 
+The present scope covers a playable prototype with multiple connected rooms, interactable 
+panels, hidden keys, key-based door progression, objective guidance, health feedback, and 
+enemy behavior. The prototype is intended for Windows-based desktop gameplay using 
+keyboard and mouse or gamepad-compatible input defined through the Unity Input System. 
+The scope does not currently extend to advanced save systems, branching narratives, 
+procedural level generation, multiplayer functionality, or final commercial optimization. 
+However, the architecture leaves room for future additions such as more enemy types, alternate 
+endings, level persistence, richer narrative documents, or higher-fidelity environmental 
+storytelling. 
+1.6 Significance of the Work 
+Academically, this project demonstrates how a compact game concept can be decomposed into 
+formal software modules, functional requirements, testing criteria, and validation arguments. 
+It is therefore relevant not only as an entertainment prototype but also as a case study in applied 
+interaction design, user feedback systems, and iterative game development. 
+Practically, the project illustrates that strong gameplay identity can emerge from a focused 
+mechanic instead of a large number of disconnected features. The report documents this 
+principle in detail so that future teams can adapt the methodology to stealth games, escape-
+room designs, or narrative exploration projects that depend on state-driven environmental 
+changes. 
+
+===== PAGE 14 =====
+  
+4 
+1.7 Organization of the Report 
+The remainder of this report is organized into five major chapters along with supporting 
+appendices to present the project in a clear and systematic manner. Chapter 2 reviews the 
+related concepts, existing ideas, and technical background that are relevant to the 
+development of the game. This chapter helps establish the foundation for understanding the 
+tools, design principles, and game development methods used in the project. Chapter 3 
+describes the overall system requirements, design process, implementation approach, and 
+architectural structure of the game. It explains how the project was planned, how different 
+gameplay and technical components were organized, and how development decisions were 
+made during the creation of the game. Chapter 4 presents the results of the project and 
+discusses testing, performance evaluation, and validation of the final system. This chapter 
+highlights how the game was checked for functionality, playability, and correctness, and it 
+explains whether the project objectives were successfully achieved. Chapter 5 concludes the 
+report by summarizing the overall work carried out, the final outcome of the project, and the 
+key learning points gained during development. It also presents possible future improvements 
+and directions that could further enhance the game. In addition to these chapters, the 
+appendices provide supporting material such as the user manual, asset inventory, module 
+mapping, and selected code listings from the actual Unity project, which give additional 
+practical and technical reference for the work presented in the report. 
+1.8 Problem Statement, Objectives, and Expected Outcomes 
+Aspect Description 
+Problem Design a stealth-inspired exploration game 
+where the player infiltrates hostile areas, avoids 
+direct combat, and gathers intel through 
+movement, timing, environmental awareness, 
+and non-lethal progression. 
+Core Idea Use environmental state changes, restricted 
+access, and an advanced X-Suit concept to 
+support stealth, scouting, defense, and strategic 
+exploration. 
+
+===== PAGE 15 =====
+  
+5 
+Aspect Description 
+Objective 1 Implement first-person movement, observation-
+driven navigation, and stealth-oriented room 
+exploration. 
+Objective 2 Introduce staged progression that connects 
+infiltration tasks, access control, environmental 
+interaction, and final-intel objectives. 
+Objective 3 Document the project using a modular software 
+engineering approach while aligning the 
+prototype with the proposed stealth-action 
+concept. 
+Expected Outcome A playable Unity prototype with stealth-oriented 
+progression, suspenseful atmosphere, and 
+extensible architecture for non-lethal action 
+gameplay. 
+The introductory chapter establishes the central value of the project: the gameplay mechanic 
+is intentionally narrow but meaningfully layered. This clarity becomes the foundation for all 
+design and implementation choices described later in the report. 
+  
+
+===== PAGE 16 =====
+  
+6 
+CHAPTER 2 
+LITERATURE SURVEY 
+2.1 First-Person Puzzle Games as an Interaction Model 
+First-person puzzle games are effective teaching models for game development because they 
+combine spatial reasoning, interaction design, and player psychology in a form that can be 
+prototyped incrementally. Unlike purely action-driven games, puzzle-based designs depend on 
+rule clarity, environmental readability, and feedback timing. These factors align well with 
+student projects, where demonstrating logic and structure is often more important than building 
+large amounts of content. 
+The genre also provides a flexible balance between freedom and control. Players can explore 
+rooms naturally, but designers can still guide attention using lighting, geometry, props, sound, 
+and restricted doors. This makes the genre particularly suitable for projects that want to 
+demonstrate how environmental design can work alongside code-based progression logic. 
+2.2 Lighting as a Gameplay Mechanic 
+Lighting has historically been used for mood, visibility, and direction. However, games 
+become more interesting when lighting is treated as a gameplay variable instead of a 
+background effect. In the proposed project, the power state of the room determines whether 
+keys are visible, whether doors can be activated, and whether the player should explore 
+carefully or act immediately. 
+From a design perspective, this approach creates a strong rule association. Players gradually 
+learn that darkness is not simply dangerous or cosmetic; it is productive, because it reveals 
+otherwise hidden objects. This inversion of expectation is one of the most important conceptual 
+contributions of the game. It makes the mechanic memorable and provides a natural 
+explanation for room-by-room progression. 
+2.3 Key-Door Gating and Progressive Complexity 
+Key-door progression is a classic mechanism in game design because it creates explicit short-
+term goals and can be tuned for pacing. A single-key door teaches the rule. A multi-key door 
+
+===== PAGE 17 =====
+  
+7 
+introduces planning and memory. A hidden final door transforms the same rule into a climactic 
+reveal. The present project adopts this structure so that the player repeatedly uses familiar logic 
+in increasingly meaningful contexts. 
+The literature on progression design suggests that repeated mechanics remain engaging when 
+each repetition introduces a different cognitive demand. The first room emphasizes discovery, 
+the second emphasizes condition stacking, and the final room emphasizes anticipation and 
+reward. This staged design ensures that the player experiences progression as development 
+rather than as simple repetition. 
+2.4 User Guidance in Exploration Games 
+One challenge in exploration-based prototypes is maintaining a balance between freedom and 
+clarity. Over-instruction can make the experience feel mechanical, while under-instruction can 
+lead to frustration and false assumptions. The proposed game addresses this issue by using 
+concise objective prompts such as guiding the player toward the light panel, reminding them 
+to find a key after a power cut, or indicating that a glowing door has appeared. 
+This form of contextual guidance aligns with modern UX practice in interactive media. Instead 
+of explaining the entire game through static instructions alone, the system provides local hints 
+when the player approaches a door, panel, or new gameplay state. This reduces confusion 
+without destroying the suspenseful atmosphere created by the environment. 
+
+===== PAGE 18 =====
+  
+8 
+2.5 Enemy Presence and Tension Management 
+Although the core structure of the project is based on a puzzle loop, the inclusion of enemy 
+behavior plays an important role in shaping the overall gameplay experience. The enemy is not 
+designed as the central feature of the game, but it adds pressure, uncertainty, and pacing to the 
+player’s progression. In the current prototype, the enemy uses patrol and chase logic 
+implemented through Unity NavMesh navigation and vision-based detection systems. During 
+normal conditions, the enemy moves along predefined or controlled patrol paths, helping to 
+create a sense of presence within the game environment. When the player enters the enemy’s 
+detection range or field of view, the enemy changes behavior and begins chasing the player. 
+This transition creates a sudden rise in tension and forces the player to react quickly while 
+continuing to engage with the puzzle-based structure of the game. 
+This behavior supports an important principle of suspense-oriented game design: even a 
+relatively simple adversary can significantly increase urgency when placed inside an 
+environment that already feels unstable or difficult to predict. In this project, the game space 
+is not only a place for movement but also a place where visibility, safety, and progression 
+conditions can change from moment to moment. Because of this, the enemy becomes more 
+effective than its technical complexity alone might suggest. The player must remain aware of 
+surroundings, manage movement carefully, and make decisions under pressure. This creates a 
+stronger emotional response and makes the gameplay loop more engaging. Instead of solving 
+puzzles in a completely safe environment, the player experiences a constant possibility of 
+interruption or failure, which increases immersion and challenge. 
+The inclusion of enemy logic also increases the technical depth and academic value of the 
+project. It allows the report to discuss multiple gameplay programming concepts beyond puzzle 
+mechanics alone. These include sensing systems, where the enemy detects the player based on 
+distance, line of sight, or viewing angle; state transitions, where the enemy changes between 
+patrol, alert, chase, or attack behaviors; and pathfinding, where the enemy navigates the 
+environment using Unity’s NavMesh system. In addition, the project can describe attack range 
+handling, health reduction systems, player damage response, and failure states such as player 
+defeat or level restart conditions. These elements show how different subsystems interact in 
+real time to produce a functional gameplay experience. 
+
+===== PAGE 19 =====
+  
+9 
+As a result, the project is not limited to one design category. It stands at the intersection of 
+exploration, puzzle solving, and light survival tension. The player is encouraged to observe the 
+environment, understand progression rules, and solve gameplay challenges, while also dealing 
+with the threat created by enemy presence. This combination helps the game feel more dynamic 
+and layered. From a report-writing perspective, it also provides a broader range of topics to 
+explain, including AI behavior, player-enemy interaction, difficulty balancing, and the role of 
+tension in level design. Altogether, the enemy system strengthens both the gameplay 
+experience and the technical substance of the project. 
+2.6 Game Engine and Middleware Considerations 
+Unity was selected because it offers a mature toolset for scene authoring, physics, UI, input 
+handling, navigation, and scripting. The Universal Render Pipeline helps maintain acceptable 
+visual quality for indoor sci-fi environments while preserving an accessible workflow. The 
+Input System package supports keyboard, mouse, and gamepad bindings in a maintainable 
+format. TextMeshPro enables clear objective and interaction prompts. 
+From an academic point of view, Unity is valuable because it allows designers to connect 
+abstract design concepts to concrete implementation artifacts. A report can therefore explain 
+not only what the intended behavior is, but also which scripts, components, and settings realize 
+that behavior in practice. 
+2.7 Research Gap and Relevance to the Present Work 
+A common weakness in small academic game projects is the lack of a unifying gameplay 
+identity. The game may include movement, doors, pickups, and enemies, but these features do 
+not always support a single recognizable core loop. The present project addresses this gap by 
+making the light-triggered state transition the central mechanic that influences nearly every 
+interaction layer. 
+Another gap appears in documentation quality. Reports often describe a game idea in broad 
+terms but do not map the concept to actual scripts, packages, scenes, and tests. This project 
+report intentionally bridges that gap by tying design decisions to implementation details and 
+validation outcomes, thereby making the work more professional, auditable, and reusable. 
+
+===== PAGE 20 =====
+  
+10 
+2.8 Summary of Literature Themes 
+Theme Key Idea Relevance to This Project 
+First-person exploration Immersion through direct 
+viewpoint 
+Used to intensify darkness, 
+direction, and suspense 
+Environmental puzzles Rules embedded in space 
+rather than menus 
+Applied via room-based key 
+and door logic 
+Lighting design Visual state can communicate 
+gameplay state 
+Power-off state reveals 
+hidden progression elements 
+Guided UX Contextual hints reduce 
+confusion 
+GameGuide prompts help the 
+player understand each stage 
+Enemy tension Simple AI can raise urgency Enemy modules support 
+suspense and failure 
+conditions 
+Modular development Systems should be 
+independently testable 
+Unity scripts are separated by 
+role and responsibility 
+ 
+The literature survey supports the main design claim of the project: a small prototype can 
+become intellectually and mechanically richer when a single environmental rule controls 
+multiple forms of progression. This insight informs the system design presented in the next 
+chapter. 
+  
+
+===== PAGE 21 =====
+  
+11 
+CHAPTER 3 
+DESIGN FLOW / PROCESS 
+3.1 Proposed Gameplay Flow 
+The gameplay flow of the project is intentionally linear but internally layered. The player starts 
+in an initial room, receives a simple objective, moves to the light panel, and toggles the power. 
+Once the room becomes dark, a hidden key becomes visible and collectible. The player then 
+returns to the relevant door, unlocks it, and enters the next stage. This sequence trains the 
+player in the basic cause-and-effect relationship between light, key visibility, and door 
+progression. 
+The second phase introduces increased complexity by requiring more than one key or by 
+changing how the power cut affects room visibility. The player must identify that not all light 
+sources behave identically and that different rooms use different constraints. The final phase 
+shifts the focus from simple access to final revelation, where a hidden door and the mission 
+objective appear only after the environment reaches the intended state. 
+3.2 Functional Requirements 
+The system must support first-person movement, camera look control, room traversal, 
+interactable light panels, key collection, key inventory management, door opening, final 
+objective activation, enemy logic, player health, UI prompts, and game over behavior. Each of 
+these requirements is implemented as a discrete responsibility in one or more scripts. 
+The system must also ensure that key visibility depends on the global or room-level power 
+state, that multi-key conditions can be checked for advanced doors, and that room transitions 
+can trigger downstream events such as turning lights back on or activating a new threat. These 
+behaviors are essential to maintaining progression integrity. 
+3.3 Non-Functional Requirements 
+The prototype must remain understandable to a new player within a short play session. 
+Therefore, readability, responsiveness, and consistency are important non-functional goals. 
+
+===== PAGE 22 =====
+  
+12 
+Interaction prompts should be brief. Doors should visibly move. Objective text should confirm 
+that the game state has changed. These elements help players build confidence in the rules. 
+Maintainability is another important non-functional requirement. Since the project is 
+developed in an academic setting, each module should be easy to inspect, explain, and modify. 
+The use of separate scripts for doors, keys, lighting, AI, health, and UI supports this goal. The 
+project also targets desktop execution using Unity 6 with URP, so it must remain compatible 
+with the selected package set and standard scene workflow. 
+
+===== PAGE 23 =====
+  
+13 
+3.4 System Architecture 
+At the center of the game architecture is the GameManager, which acts as one of the main 
+coordinating components of the entire system. This script is responsible for storing and 
+updating shared game state that must be accessed by multiple other scripts during gameplay. 
+Important examples of this shared state include whether the power system is currently turned 
+off and whether the final door has been activated for level completion. By keeping such critical 
+information in a central manager, the project avoids unnecessary duplication of logic and 
+ensures that different parts of the game respond consistently to major gameplay events. This 
+approach also makes the game easier to maintain and expand, because global progression 
+conditions can be checked and modified from a single controlled location rather than being 
+scattered across unrelated scripts. 
+The KeyInventory script is another important part of the architecture because it manages the 
+set of keys collected by the player throughout the level. Since keys are directly connected to 
+progression, this system helps track which locked areas or doors should become available after 
+specific exploration tasks are completed. Instead of relying on temporary or isolated checks, 
+the inventory system provides a structured way to store the player’s collected items and 
+communicate that information to other gameplay systems. This improves reliability and allows 
+doors, objectives, and progression checks to respond properly to player actions. In a puzzle-
+oriented game, such an inventory mechanism is essential because it supports cause-and-effect 
+relationships between exploration, collection, and advancement. 
+Environmental control is handled by the RoomLightController, which manages the 
+illumination state of different rooms in the game world. This script is especially significant 
+because lighting is not only a visual feature in the project but also part of the gameplay logic. 
+The controller exposes utility functions such as turning lights on, turning lights off, and 
+checking whether all relevant lights in a particular sequence or area have been disabled. These 
+functions allow the game to connect player actions with environmental changes in a clear and 
+functional manner. For example, light status can influence puzzle progression, atmosphere, 
+and access to later parts of the level. By placing this behavior inside a dedicated controller, the 
+system remains organized and easier to understand from both a design and implementation 
+perspective. 
+
+===== PAGE 24 =====
+  
+14 
+Access and progression through the environment are mainly controlled by 
+the DoorController and FinalDoorController scripts. These components interpret conditions 
+such as player proximity, key possession, and broader game state in order to decide when doors 
+should open. Normal doors may depend on specific keys or interaction triggers, while the final 
+door uses more advanced conditions tied to the game’s overall progression. For instance, it 
+may require the player to complete multiple tasks before activation becomes possible. This 
+layered door system helps structure the player’s movement through the level and ensures that 
+the environment unfolds in a planned sequence. From an architectural point of view, these 
+door-related scripts are important because they connect inventory, puzzle completion, and level 
+progression into a unified gameplay flow. 
+On the player side, the architecture is handled by scripts such as InputManager, PlayerMotor, 
+and PlayerLook, each of which serves a distinct role in player control. 
+The InputManager collects and interprets input actions from the user, such as movement 
+commands or interaction-related controls. These inputs are then passed to PlayerMotor, which 
+converts them into physical movement within the game world, allowing the player character 
+to walk, navigate rooms, and respond to level layout. At the same time, PlayerLook is 
+responsible for camera rotation and viewpoint control, enabling the player to observe the 
+surroundings and interact with the environment more naturally. Separating these 
+responsibilities into different scripts improves clarity and modularity, making the control 
+system easier to test, modify, and extend in future development. 
+The player survival subsystem is managed by PlayerHealth and HealthBarUI. 
+The PlayerHealth script controls gameplay values related to damage, health reduction, and 
+player failure conditions when attacked by enemies or exposed to danger. It acts as the logical 
+part of the health system by storing current health values and determining what should happen 
+when health reaches zero. The HealthBarUI complements this by presenting the player’s health 
+visually on the screen, allowing the user to quickly understand their condition during 
+gameplay. Together, these scripts connect internal game logic with user-facing feedback, 
+which is important for maintaining clarity and tension in a game that includes enemy threat 
+and failure states. 
+
+===== PAGE 25 =====
+  
+15 
+Guidance and interface support are handled through the GameGuide and UIManager scripts. 
+These systems are used to present contextual instructions, objective hints, and interface 
+messages that help the player understand what to do next. In a puzzle-based game, such support 
+is valuable because it reduces confusion without removing the challenge of exploration and 
+problem solving. The GameGuide can be used to display situational hints or progression 
+reminders, while the UIManager helps organize and control broader on-screen interface 
+elements. Together, they improve usability and contribute to a smoother gameplay experience 
+by keeping the player informed about important events, tasks, or changes in the environment. 
+3.5 Design Flow and Module Interaction 
+The design flow begins with a player action on a light panel. The panel script invokes room 
+lighting changes and updates the global power state through GameManager. Once the power 
+state becomes false for illumination or true for darkness logic, KeyPickup scripts switch from 
+hidden to visible. On collection, the inventory is updated, power is restored, and the guide 
+system redirects the player toward the next door. The door system then checks whether the 
+inventory contains the required key before allowing access. 
+This flow is extended in the later rooms. A dedicated room panel can disable lights except for 
+the intel path. A room monitor can detect whether all lights are off and then activate a final 
+glowing door. Finally, the final door checks for the presence of multiple keys before opening. 
+This chained interaction model is simple to understand yet sufficiently layered for academic 
+analysis. 
+3.6 Unity Environment and Technology Stack 
+The project is developed in Unity version 6000.3.3f1 using the Universal Render Pipeline. The 
+manifest includes packages relevant to rendering, navigation, input, UI, timeline, and testing. 
+The sci-fi room environment, lighting materials, enemy assets, TextMeshPro fonts, and sound 
+effects are organized under the Assets directory. The scene structure supports indoor corridor 
+navigation and room-based progression consistent with the gameplay loop. 
+The use of the Unity Input System allows movement, look, and jump behavior to be mapped 
+in a structured input asset. The manifest also shows the use of Unity AI Navigation for enemy 
+
+===== PAGE 26 =====
+  
+16 
+pathfinding. These engine-level choices simplify the development of a robust prototype and 
+make the implementation easier to document in a formal engineering style. 
+3.7 Input and Player Control Design 
+The input asset defines an OnFoot action map with movement, jump, and look actions. 
+Keyboard input uses WASD for movement and space for jumping. Mouse delta controls 
+camera look. Equivalent gamepad bindings are also included. This dual input mapping 
+improves accessibility and demonstrates that the prototype is not locked to a single control 
+device. 
+The player controller is separated into movement and look scripts. This separation improves 
+readability and supports future adjustments such as sensitivity tuning, crouch addition, sprint 
+behavior, or camera shake. CharacterController-based movement is appropriate for the current 
+indoor prototype because it provides stable movement over fixed room geometry without 
+requiring a rigidbody-based control system. 
+3.8 Lighting, Puzzles, and Progression Logic 
+The puzzle system is built on the idea that darkness reveals opportunity. KeyPickup begins 
+hidden and disabled, then becomes visible when GameManager indicates that power has been 
+turned off. DoorController restores power and triggers next-room readiness after successful 
+progression. LightSwitchPanel includes a flicker sequence before ending in a dark state, which 
+helps dramatize the transition and makes the player feel that the environment is actively 
+changing. 
+In the later stage, Room2LightPanel and FinalRoomManager refine the mechanic. The room 
+can switch to a partially dark state where only selected lights remain. When the room satisfies 
+the required dark-state condition, the intel-related light becomes visible and the player is 
+guided toward the final objective. This is a strong example of how system reuse can create new 
+gameplay implications without rewriting the core concept. 
+3.9 Enemy and Health Design 
+The project includes enemy scripts with different levels of sophistication. EnemyAI and 
+NunEnemyController both demonstrate patrol, chase, and attack logic with sight-based 
+
+===== PAGE 27 =====
+  
+17 
+detection and attack cooldowns. This shows how the puzzle game can be extended into a 
+suspense survival hybrid. The player health system receives damage, updates the health bar, 
+and triggers game over when health reaches zero. 
+From a design perspective, enemy presence is not the primary obstacle; it is a pacing tool. The 
+player must manage attention between objective tracking, spatial orientation, and possible 
+threat movement. This broadens the cognitive load and makes the rooms feel less static. The 
+report therefore treats AI as an optional but meaningful tension subsystem. 
+3.10 User Interface and Guidance System 
+UI design in this project is deliberately minimal. Rather than presenting a complex HUD, the 
+prototype uses interaction text, objective guidance, and a health bar. GameGuide shows 
+concise prompts such as going to the light panel, finding a key, or moving toward a glowing 
+door. This helps maintain clarity while preserving immersion. 
+The design principle here is that instructional text should support discovery rather than replace 
+it. The player is told what kind of action to consider, not exactly where every object is located. 
+This makes the game suitable for first-time players while still preserving the atmospheric value 
+of exploration in dimly lit spaces. 
+3.11 Design Alternatives Considered 
+During concept development, several alternatives were possible. One option was to keep all 
+keys visible and merely lock doors with colors. Another was to make the game entirely combat-
+driven with enemies guarding every room. A third option was to use random spawning for 
+keys. These choices were not selected because they weakened the central mechanic or reduced 
+the predictability needed for a fair puzzle experience. 
+The selected design uses deterministic room-based progression with staged conditions. This 
+allows the mechanic to be learned and evaluated clearly. It also keeps the report more coherent 
+because each system directly contributes to the same overall design goal: make light state 
+changes matter. 
+
+===== PAGE 28 =====
+  
+18 
+ 
+3.12 Functional and Non-Functional Requirement Tables 
+Requirement Type Requirement Implementation Evidence 
+Functional First-person movement InputManager, PlayerMotor, 
+PlayerLook 
+Functional Key collection KeyPickup, KeyInventory 
+Functional Door unlocking DoorController, 
+FinalDoorController 
+Functional Room light control LightSwitchPanel, 
+RoomLightController, 
+Room2LightPanel 
+Functional Final objective reveal FinalRoomManager, 
+GameManager 
+Functional Player health and failure state PlayerHealth, HealthBarUI, 
+GameManager 
+Functional Enemy behavior EnemyAI, 
+NunEnemyController, 
+EnemyVision, EnemyPatrol 
+Non-Functional Readability Objective text, glowing door 
+light, controlled room layout 
+Non-Functional Maintainability Modular C# scripts with 
+narrow responsibilities 
+Non-Functional Extensibility Separate managers and room-
+specific controllers 
+3.13 Comparison of Alternative Design Approaches 
+Approach Advantage Limitation Decision 
+Always-visible keys Simple to 
+understand 
+Weak suspense and 
+limited novelty 
+Rejected 
+Random key 
+spawning 
+Replay variability Harder to test and 
+document fairly 
+Rejected 
+Pure enemy-combat 
+focus 
+Action intensity Moves away from 
+puzzle identity 
+Rejected 
+Light-triggered state 
+puzzle 
+Strong central 
+mechanic and 
+atmosphere 
+Needs careful 
+guidance and 
+lighting setup 
+Selected 
+
+===== PAGE 29 =====
+  
+19 
+3.14 Development Screenshots 
+ 
+Figure 1.1: Bright corridor environment used to establish room readability and sci-fi visual identity. 
+This figure was included to document visual characteristics of the implemented prototype and 
+to support discussion of readability, pacing, and atmospheric design within the room-based 
+puzzle structure. 
+ 
+Figure 1.2: Alternate room angle showing corridor depth, door positions, and lighting distribution. 
+This figure was included to document visual characteristics of the implemented prototype and 
+to support discussion of readability, pacing, and atmospheric design within the room-based 
+puzzle structure. 
+
+
+===== PAGE 30 =====
+  
+20 
+ 
+Figure 3.1: Low-light gameplay screenshot highlighting how darkness changes player perception and 
+objective urgency. 
+This figure was included to document visual characteristics of the implemented prototype and 
+to support discussion of readability, pacing, and atmospheric design within the room-based 
+puzzle structure. 
+ 
+Figure 3.2: Prototype gameplay view with UI prompt visible near an interactable area. 
+
+
+===== PAGE 31 =====
+  
+21 
+ 
+Figure 4.3: Enemy encounter scene showing hostile entity placement and visibility 
+conditions. 
+ 
+ 
+Figure 4.4: Lights control panel interaction view with illumination coverage across the 
+room. 
+ 
+
+
+===== PAGE 32 =====
+  
+22 
+ 
+Figure 4.5: Final gameplay area showing patrol paths and end-phase environment 
+setup. 
+ 
+This figure was included to document visual characteristics of the implemented prototype and 
+to support discussion of readability, pacing, and atmospheric design within the room-based 
+puzzle structure. 
+Chapter 3 demonstrates that the prototype is built from a coherent set of interconnected systems 
+rather than isolated effects. The next chapter evaluates how these systems behave in practice 
+through testing, analysis, and validation. 
+  
+
+
+===== PAGE 33 =====
+  
+23 
+CHAPTER 4 
+RESULTS ANALYSIS AND VALIDATION 
+4.1 Validation Approach 
+Validation in this project focuses on whether the implemented mechanics behave consistently 
+with the intended design. Since the prototype emphasizes interaction flow more than numerical 
+optimization, the primary validation dimensions are functional correctness, objective clarity, 
+room readability, progression integrity, and atmospheric effectiveness. Tests are therefore 
+designed to confirm that each transition in the gameplay loop occurs at the appropriate time 
+and produces understandable feedback. 
+The validation strategy also recognizes that player experience cannot be measured only 
+through code execution. A puzzle game may be technically correct and still feel confusing. For 
+this reason, the chapter includes usability-oriented observations such as whether players 
+understand that keys appear in darkness, whether they can identify the correct next action after 
+collecting a key, and whether the final objective feels sufficiently distinct from earlier tasks. 
+4.2 Functional Test Results 
+Core interaction testing confirms that the main player actions function correctly and support 
+the intended gameplay loop of the project. The player is able to move through the environment, 
+control the camera view, jump when required, interact with control panels, collect keys, and 
+open doors using the proper input controls. These actions are essential to the game because 
+they form the basic connection between the player and the environment. Testing these 
+functions helps verify that the control system is responsive, consistent, and suitable for 
+exploration-based gameplay. It also confirms that the player can navigate the level without 
+control-related issues that might interrupt puzzle progression or reduce overall usability. 
+
+===== PAGE 34 =====
+  
+24 
+The interaction tests also verify that the puzzle rules connected to visibility and progression 
+are working correctly. In particular, the tests confirm that keys remain hidden while the room 
+is still illuminated and only become visible after the player interacts with the panel that changes 
+the game into the correct power-off state. This is an important gameplay condition because it 
+links environmental change with puzzle advancement. The player is not simply collecting 
+items in a direct way, but must first understand and trigger the correct room condition before 
+progression objects become available. This confirms that the game logic behind hidden objects, 
+light-state dependency, and scripted activation is functioning as intended. 
+Additional tests show that the door controllers correctly manage access restrictions based on 
+player progress. When the required keys have not yet been collected, the corresponding doors 
+properly deny entry and prevent the player from moving into locked areas. After the player 
+collects the necessary keys and satisfies the required conditions, the same doors respond 
+correctly by allowing access. This demonstrates that the inventory system, interaction logic, 
+and door behavior are properly connected. It also confirms that progression through the level 
+follows the intended design rather than allowing the player to bypass important puzzle steps. 
+Later-stage testing focuses on more advanced environmental behavior, especially the room-
+specific lighting rules that are used to create variety and structure in the gameplay experience. 
+These tests verify that lighting does not behave in a generic or uncontrolled way, but instead 
+follows the specific rules assigned to each stage of the game. For example, the second-stage 
+room is able to disable most of its lights while still preserving special illumination where 
+necessary for design, navigation, or visual guidance. This shows that the system can support 
+selective lighting control instead of applying one identical rule to every object in the 
+environment. Such behavior is important because it allows the game to maintain atmosphere 
+and functionality at the same time. 
+
+===== PAGE 35 =====
+  
+25 
+Testing of the final room manager confirms that it can successfully detect the required dark-
+state condition and then activate the final glowing route as intended. This is a key validation 
+point because it shows that the game can interpret a larger environmental condition and 
+respond with a meaningful progression event. The glowing route acts as both a visual reward 
+and a gameplay guide, helping the player understand that the correct objective has been 
+completed and that the final path is now available. This kind of event-driven behavior 
+demonstrates the integration of environmental logic, progression management, and visual 
+feedback within the same gameplay system. 
+Overall, these test results show that the project supports both general gameplay logic and room-
+specific scripted behavior without losing consistency or coherence. Basic systems such as 
+movement, interaction, key collection, and door access work reliably, while more specialized 
+systems such as selective lighting control and final-stage activation also perform as expected. 
+This balance is important because it proves that the game is not only functional at a basic level 
+but also capable of supporting more detailed and context-sensitive mechanics. From a report 
+perspective, these results strengthen the validity of the implementation by showing that the 
+game systems behave correctly under both standard and scenario-specific conditions. 
+4.3 UI and Guidance Evaluation 
+The contextual guidance system contributes significantly to successful validation. Short 
+prompts such as 'Press E to toggle lights,' 'Find the key,' and 'Go to Door' help the player 
+connect input, room state, and objective. Because the text is displayed at meaningful moments 
+rather than permanently on screen, it remains informative without overwhelming the interface. 
+Evaluation indicates that this guidance style is especially important in a prototype with dark 
+environments. Without such prompts, new players may interpret the lighting mechanic as 
+purely atmospheric and may not realize that a new object has become collectible. Therefore, 
+the guidance system is not just cosmetic; it is a necessary part of the usability architecture. 
+4.4 Enemy and Survival System Evaluation 
+The enemy systems successfully demonstrate patrol, line-of-sight detection, chase, and 
+damage application. While not the central mechanic of the game, these systems add pressure 
+and contribute to the emotional tone. Validation confirms that the enemy can detect the player 
+
+===== PAGE 36 =====
+  
+26 
+within defined angle and distance constraints, move via NavMesh, and reduce health through 
+attack logic. 
+The health bar updates smoothly and changes color according to health ratio, which improves 
+state readability. When health reaches zero, the prototype triggers the game over condition by 
+pausing the game through the manager. This confirms that puzzle progression and combat 
+pressure can coexist within the same project architecture. 
+4.5 Visual and Atmospheric Results 
+The screenshots and in-engine testing indicate that the chosen sci-fi corridor assets support a 
+strong visual identity. Bright rooms establish navigational familiarity, while dark rooms 
+generate suspense and anticipation. The flicker transition before the final power-off state helps 
+the player perceive the change as an event instead of an abrupt binary switch. 
+One observed challenge is that heavily shadowed scenes may reduce clarity if too many local 
+lights are disabled at once. However, this is also part of the dramatic identity of the project. 
+The report therefore frames the visual result as a careful trade-off between readability and 
+tension rather than as a purely aesthetic concern. 
+4.6 Performance and Technical Observations 
+The project uses Unity URP, static indoor rooms, and manageable script complexity, which 
+makes the prototype suitable for student development environments. The use of separate scripts 
+for narrow responsibilities reduces debugging difficulty. Package dependencies remain within 
+standard Unity workflows, allowing reproducible execution in the documented editor version. 
+The screenshots reveal warnings about additional punctual light shadows in URP. This is an 
+important technical observation because it points to future optimization opportunities. Shadow 
+atlas sizing, light count reduction, and selective shadow disabling can all improve visual 
+consistency without altering the core gameplay loop. 
+4.7 Limitations Identified During Validation 
+The prototype currently relies on a relatively linear room sequence and does not yet provide a 
+rich narrative layer beyond the final-intel objective. The inventory is intentionally minimal and 
+does not display collected keys visually on screen. Save/load support is not implemented. 
+
+===== PAGE 37 =====
+  
+27 
+Enemy systems are functional but can be expanded with broader animation variety, sound 
+reactions, and more refined state feedback. 
+Despite these limitations, the current version meets its central educational and design goals. 
+The core mechanic works, the progression is understandable, and the architecture is suitable 
+for further development. Therefore, the limitations should be understood as future 
+enhancement opportunities rather than failures of the present prototype. 
+4.8 Functional Test Case Table 
+Test ID Test Case Expected Result Observed Status 
+TC-01 Player moves with 
+WASD input 
+Character moves 
+correctly in first-
+person view 
+Pass 
+TC-02 Mouse look rotates 
+camera 
+View changes 
+smoothly with 
+clamped vertical 
+rotation 
+Pass 
+TC-03 Light panel interaction  Panel flickers and 
+room reaches dark 
+state 
+Pass 
+TC-04 Key visibility before 
+power cut 
+Key remains hidden Pass 
+TC-05 Key visibility after 
+power cut 
+Key becomes visible 
+and collectible 
+Pass 
+TC-06 Door opening without 
+required key 
+Door remains closed 
+and feedback is shown 
+Pass 
+TC-07 Door opening with 
+required key 
+Door opens and next 
+room activates 
+Pass 
+TC-08 Final door without 
+both keys 
+Door remains locked Pass 
+
+===== PAGE 38 =====
+  
+28 
+Test ID Test Case Expected Result Observed Status 
+TC-09 Final room activation Final glowing path 
+appears after correct 
+dark-state condition 
+Pass 
+TC-10 Enemy attack reduces 
+health 
+Health decreases and 
+UI updates 
+Pass 
+TC-11 Health reaches zero Game over state is 
+triggered 
+Pass 
+ 
+ 
+4.9 Validation Criteria 
+Criterion Indicator Assessment 
+Mechanic clarity Players understand that 
+darkness reveals progress 
+Strong after guided prompt 
+exposure 
+Progression integrity Required keys and doors align 
+logically 
+Strong 
+Atmosphere Lighting and corridor design 
+create suspense 
+Strong 
+Technical modularity Systems are separated and 
+explainable 
+Strong 
+Replay depth Multiple runs remain varied Moderate; can be improved 
+Narrative depth Mission context enhances 
+immersion 
+Moderate; needs expansion 
+ 
+ 
+
+===== PAGE 39 =====
+  
+29 
+ 
+The validation chapter confirms that the prototype succeeds in its primary design goal: it turns 
+lighting state into a meaningful gameplay controller. The remaining improvements mainly 
+concern content expansion, optimization, and deeper narrative framing rather than correction 
+of the core mechanic. 
+  
+
+===== PAGE 40 =====
+  
+30 
+CHAPTER 5 
+ 
+CONCLUSION AND FUTURE WORK 
+ 
+Stealth-inspired Puzzle Exploration Game demonstrates how a focused gameplay concept can 
+produce an engaging and academically meaningful game development project. By framing 
+progression around stealth-based exploration, environmental awareness, and the controlled use 
+of an advanced X-Suit for scouting, movement, and defense, the prototype transforms a simple 
+room-by-room progression system into a more strategic intel-retrieval experience. The player 
+is encouraged to observe enemy spaces, time actions carefully, avoid unnecessary violence, 
+and interpret changes in the environment before advancing. This design choice gives the game 
+a recognizable identity and provides a strong basis for technical discussion. 
+The project also demonstrates effective modular implementation. Systems such as 
+GameManager, KeyInventory, DoorController, RoomLightController, player input, health, UI 
+guidance, and enemy behavior are separated into understandable responsibilities. This makes 
+the prototype maintainable and allows the report to map design ideas directly to executable 
+modules. The use of Unity 6, URP, NavMesh, TextMeshPro, and the Input System supports 
+an efficient pipeline for student game development. 
+Validation results indicate that the core mechanics operate correctly and that the player 
+receives sufficient guidance to understand the intended progression. Environmental transitions, 
+restricted access, defensive pressure, staged objectives, and the final intel reveal all work 
+together as part of a unified stealth-exploration flow. The inclusion of enemy presence, health 
+management, and navigation guidance adds tension and decision-making without shifting the 
+experience into direct combat. 
+Future work can improve both design depth and technical polish. A stronger narrative frame 
+could further explain the protagonist's mission, the role of the X-Suit, and the strategic 
+importance of the collected intel. Additional levels could introduce patrol variation, 
+surveillance systems, decoy routes, timed infiltration windows, or enemy reactions to sound 
+
+===== PAGE 41 =====
+  
+31 
+and movement. The inventory and mission-tracking systems could evolve into a clearer stealth-
+operations interface. Performance can be improved through light optimization, shadow tuning, 
+and further asset cleanup. These improvements would preserve the current prototype while 
+strengthening its identity as a non-lethal stealth-action experience. 
+ 
+In conclusion, the project achieves its principal objective of building a compact stealth-inspired 
+exploration prototype in which the player gathers intel through observation, timing, movement, 
+and defensive decision-making rather than direct violence. The prototype stands as a clear 
+example of how environmental state, stealth tension, modular Unity scripting, and ethical non-
+lethal design can combine to create a conceptually strong game system. 
+  
+
+===== PAGE 42 =====
+  
+32 
+REFERENCES 
+1. Unity Technologies. Unity Manual and Scripting API documentation for 
+CharacterController, NavMesh, Input System, Light components, and TextMeshPro. 
+2. Unity Technologies. Universal Render Pipeline package documentation and lighting 
+workflow guidelines. 
+3. Schell, J. The Art of Game Design: A Book of Lenses. CRC Press. 
+4. Rogers, S. Level Up! The Guide to Great Video Game Design. Wiley. 
+5. Adams, E. Fundamentals of Game Design. New Riders. 
+6. Fullerton, T. Game Design Workshop: A Playcentric Approach to Creating Innovative 
+Games. CRC Press. 
+7. Documentation and package configuration observed directly from the project manifest and 
+Unity scene assets included in this project workspace. 
+8. Millington, I., and Funge, J. Artificial Intelligence for Games. CRC Press. 
+9. Rabin, S. (Ed.). Game AI Pro: Collected Wisdom of Game AI Professionals. CRC Press. 
+10. Gregory, J. Game Engine Architecture. CRC Press. 
+11. Nystrom, R. Game Programming Patterns. Genever Benning. 
+12. Novak, J. Game Development Essentials: An Introduction. Cengage. 
+13. Chandler, H. M. The Game Production Handbook. Jones & Bartlett Learning. 
+14. Salen, K., and Zimmerman, E. Rules of Play: Game Design Fundamentals. MIT Press. 
+15. Swink, S. Game Feel: A Game Designer’s Guide to Virtual Sensation. CRC Press. 
+16. Rogers, R. Level Design for Games: Creating Compelling Game Experiences. New Riders. 
+17. Llopis, N. (Ed.). Game Programming Gems series. Cengage. 
+18. Unity Learn. Official tutorials for gameplay systems, UI workflows, and project 
+architecture. 
+19. Microsoft. C# language reference and .NET API documentation for collections, events, 
+and object-oriented programming patterns. 
+20. TextMeshPro package documentation for advanced text rendering, UI readability, and font 
+asset management in Unity. 
+ 
+
+===== PAGE 43 =====
+  
+33 
+APPENDIX A: USER MANUAL 
+A.1 Introduction for PlayersThis game is a first-person puzzle exploration experience 
+designed to combine observation, environmental interaction, and progression-based 
+gameplay. The player explores a series of connected rooms and must understand how each 
+area responds to different actions performed within the environment. Rather than focusing 
+only on speed or direct combat, the game encourages careful movement, attention to detail, 
+and logical thinking. Each room contains elements that contribute to the overall puzzle 
+structure, and the player must interact with these elements in the correct way to continue 
+progressing through the game. 
+As the player moves through the level, they will encounter light-control panels, locked paths, 
+and hidden keys that are connected to the state of the environment. One of the central 
+gameplay mechanics is the relationship between light and discovery. Certain important 
+objects, especially keys, do not remain visible under normal illuminated conditions. Instead, 
+they appear only when the player changes the power state of a room and places the 
+environment into darkness or the required low-light condition. This means that progress 
+depends not only on movement and exploration, but also on understanding when and why the 
+surroundings change. 
+The main objective of the game is to move through the rooms in sequence, interact with the 
+necessary systems, collect the required keys, unlock restricted doors, and ultimately retrieve 
+the final intel. However, the game is designed so that players should not simply rush from 
+one room to another without paying attention. Random movement is unlikely to help and 
+may cause the player to miss important environmental clues. Success depends on observing 
+changes in lighting, noticing when objects become accessible, and recognizing how one 
+completed action affects the next stage of progression.  
+Players are therefore encouraged to explore with patience and awareness. Whenever the 
+power state changes, the room may reveal new paths, new objects, or new progression 
+opportunities that were not available before. By carefully watching these changes and 
+responding appropriately, the player can solve the game’s challenges more effectively. In this 
+way, the game creates an experience that is not only interactive but also thoughtful, requiring 
+the player to connect environmental feedback with puzzle-solving decisions throughout the 
+entire gameplay process. 
+A.2 Controls 
+Action Control 
+Move W / A / S / D or Gamepad Left Stick 
+
+===== PAGE 44 =====
+  
+34 
+Action Control 
+Look Around Mouse Movement or Gamepad Right Stick 
+Jump Space or Gamepad South Button 
+Interact E (configured in scene interaction scripts) 
+A.3 Gameplay Instructions 
+21. Start in the initial room and look for the light panel. 
+22. Use the interaction key near the panel to trigger the light transition. 
+23. Once the lights are off, search carefully for the hidden key that appears. 
+24. Collect the key and return to the matching door. 
+25. Open the door and enter the next room. 
+26. Repeat the process, noting that later stages require additional conditions such as multiple 
+keys or a specific dark-state trigger. 
+27. Follow UI prompts and glowing indicators until the final intel becomes available. 
+A.4 Tips for Successful Play 
+ Stay calm when the lights go out; darkness indicates opportunity, not failure. 
+ Pay attention to objective text because it points to the next meaningful action. 
+ Remember which doors and panels you have already used. 
+ If an enemy is active, keep moving and avoid staying in exposed areas. 
+ When a door glows or a room changes dramatically, treat it as an important clue. 
+
+===== PAGE 45 =====
+  
+35 
+A.5 User Manual Figures 
+ 
+Appendix Figure A.1: User manual screenshot supporting gameplay explanation. 
+ 
+Appendix Figure A.2: User manual screenshot supporting gameplay explanation. 
+  
+
+
+===== PAGE 46 =====
+  
+36 
+APPENDIX B: ASSET AND MODULE INVENTORY 
+B.1 Software Environment 
+Component Value 
+Game Engine Unity 6 (6000.3.3f1) 
+Language C# 
+Rendering Pipeline Universal Render Pipeline (URP) 
+Input Handling Unity Input System 
+Navigation Unity AI Navigation / NavMesh 
+UI UGUI and TextMeshPro 
+Target Platform Desktop / Windows 
+B.2 Major Modules 
+Module Purpose 
+GameManager Stores global runtime state such as power and 
+final door activation 
+KeyInventory Stores keys collected by the player 
+KeyPickup Controls visibility and collection of room keys 
+DoorController Handles standard door opening based on one 
+key 
+FinalDoorController Handles advanced door logic requiring 
+multiple keys 
+RoomLightController Enables, disables, and evaluates room light sets 
+
+===== PAGE 47 =====
+  
+37 
+Module Purpose 
+LightSwitchPanel Triggers flicker and power-off behavior 
+Room2LightPanel Triggers room-specific final-stage light logic 
+FinalRoomManager Activates final intel path when room conditions 
+are satisfied 
+InputManager Connects input actions to movement and 
+camera logic 
+PlayerMotor Moves the player character using 
+CharacterController 
+PlayerLook Rotates the camera and player based on input 
+PlayerHealth / HealthBarUI Handles player survivability and HUD 
+feedback 
+GameGuide / UIManager Displays contextual instructions and objective 
+text 
+EnemyAI / NunEnemyController Provide patrol, chase, and attack behaviors 
+ 
+B.3 Asset and Resource Summary 
+The project uses a sci-fi corridor environment, lighting assets, player UI elements, sound 
+effects for suspense and interaction feedback, enemy models, animation controllers, and pixel-
+art key textures. The asset mix supports a visually coherent prototype while keeping the 
+gameplay rule readable. The report focuses on the interaction systems, but the environment art 
+remains important because the light-triggered mechanic depends heavily on visual contrast and 
+room composition. 
+ 
+ 
+
+===== PAGE 48 =====
+  
+38 
+B.4 Semester-Wise or Phase-Wise Work Breakdown 
+Phase Activities Completed 
+Concept Phase Selected the first-person puzzle exploration 
+concept and defined the light-triggered 
+mechanic 
+Prototype Phase Set up player controller, base room layout, and 
+simple door logic 
+System Integration Added key inventory, light panels, room state 
+changes, and final intel flow 
+Atmosphere and Tension Integrated objective text, health bar, enemy 
+behavior, and suspense visuals 
+Documentation Phase Prepared screenshots, architecture mapping, 
+testing tables, and final report content 
+  
+
+===== PAGE 49 =====
+  
+39 
+APPENDIX C: SELECTED SOURCE CODE LISTINGS 
+This appendix contains selected code listings taken directly from the working Unity project. 
+These listings are included to connect the design discussion to actual implementation artifacts 
+and to satisfy the documentation requirement of showing how key gameplay systems are 
+realized in code. 
+Assets/Scripts/GameManager.cs 
+class GameManager 
+{ 
+    bool powerOff = false; 
+    bool finalDoorActivated = false; 
+    object enemy2; 
+ 
+    void Start() 
+    { 
+        if (enemy2 != null) 
+        { 
+            enemy2.SetActive(false); 
+        } 
+    } 
+ 
+    void TurnOffPower() 
+    { 
+        powerOff = true; 
+    } 
+ 
+    void TurnOnPower() 
+    { 
+        powerOff = false; 
+    } 
+ 
+    void ActivateFinalDoor() 
+    { 
+        finalDoorActivated = true; 
+    } 
+ 
+    void ActivateEnemy2() 
+
+===== PAGE 50 =====
+  
+40 
+    { 
+        if (enemy2 != null) 
+        { 
+            enemy2.SetActive(true); 
+        } 
+    } 
+ 
+    void GameOver() 
+    { 
+    } 
+}  
+
+===== PAGE 51 =====
+  
+41 
+Assets/Scripts/KeyInventory.cs 
+class KeyInventory 
+{ 
+    static KeyInventory instance; 
+ 
+    HashSet<string> keys = new HashSet<string>(); 
+ 
+    void Awake() 
+    { 
+        instance = this; 
+        keys.Clear(); 
+    } 
+ 
+    void AddKey(string keyID) 
+    { 
+        keys.Add(keyID); 
+    } 
+ 
+    bool HasKey(string keyID) 
+    { 
+        return keys.Contains(keyID); 
+    } 
+} 
+ 
+
+===== PAGE 52 =====
+  
+42 
+Assets/Scripts/DoorController.cs 
+using UnityEngine; 
+  
+public class DoorController : MonoBehaviour 
+{ 
+    public Transform door; 
+    public float openHeight = 3f; 
+    public float speed = 2f; 
+  
+    public string requiredKey = "Silver"; 
+    public int doorID = 0; 
+  
+    public RoomLightController nextRoomLights; 
+  
+    private bool playerNear = false; 
+    private bool isOpen = false; 
+  
+    private Vector3 closedPos; 
+    private Vector3 openPos; 
+  
+    void Start() 
+    { 
+        closedPos = door.position; 
+        openPos = door.position + new Vector3(0, openHeight, 0); 
+    } 
+  
+    void Update() 
+    { 
+        if (playerNear && Input.GetKeyDown(KeyCode.E)) 
+        { 
+            if (!KeyInventory.instance.HasKey(requiredKey)) 
+            { 
+
+===== PAGE 53 =====
+  
+43 
+                Debug.Log("🔒 Need key: " + requiredKey); 
+                return; 
+            } 
+  
+            isOpen = !isOpen; 
+  
+            if (isOpen) 
+            { 
+                Debug.Log("Door Opened"); 
+  
+                GameManager.instance.TurnOnPower(); 
+                 if (nextRoomLights != null) 
+                    nextRoomLights.TurnOnLights(); 
+ 
+                if (GameManager.instance != null && doorID == 1) 
+                { 
+                    GameManager.instance.ActivateEnemy2(); 
+                } 
+  
+                GameGuide.instance.ShowText("Go to Light Panel"); 
+            } 
+        } 
+  
+        if (isOpen) 
+            door.position = Vector3.Lerp(door.position, openPos, Time.deltaTime * speed); 
+        else 
+            door.position = Vector3.Lerp(door.position, closedPos, Time.deltaTime * speed); 
+    } 
+  
+    void OnTriggerEnter(Collider other) 
+    { 
+        if (other.CompareTag("Player")) 
+
+===== PAGE 54 =====
+  
+44 
+        { 
+            playerNear = true; 
+            GameGuide.instance.ShowText("Press E to Open Door"); 
+        } 
+    } 
+  
+    void OnTriggerExit(Collider other) 
+    { 
+        if (other.CompareTag("Player")) 
+        { 
+            playerNear = false; 
+        } 
+    } 
+} 
+  
+
+===== PAGE 55 =====
+  
+45 
+Assets/Scripts/LightSwitchPanel.cs 
+using System.Collections; 
+using UnityEngine; 
+  
+public class LightSwitchPanel : MonoBehaviour 
+{ 
+    public RoomLightController room; 
+  
+    public AudioSource audioSource; 
+    public AudioClip switchSound; 
+  
+    private bool playerNear = false; 
+    private bool hasShown = false; 
+  
+    void Update() 
+    { 
+        if (playerNear && !hasShown) 
+        { 
+            GameGuide.instance.ShowText("Press E to toggle lights"); 
+            hasShown = true; 
+        } 
+  
+        if (playerNear && Input.GetKeyDown(KeyCode.E)) 
+        { 
+            StartCoroutine(FlickerLights()); 
+        } 
+    } 
+  
+    IEnumerator FlickerLights() 
+    { 
+        if (audioSource != null && switchSound != null) 
+            audioSource.PlayOneShot(switchSound); 
+
+===== PAGE 56 =====
+  
+46 
+  
+        // Flicker 
+        for (int i = 0; i < 5; i++) 
+        { 
+            room.TurnOffLights(); 
+            yield return new WaitForSeconds(Random.Range(0.05f, 0.2f)); 
+  
+            room.TurnOnLights(); 
+            yield return new WaitForSeconds(Random.Range(0.05f, 0.2f)); 
+        } 
+  
+        room.TurnOffLights(); 
+        GameManager.instance.TurnOffPower(); 
+  
+        bool hasKey1 = KeyInventory.instance.HasKey("Gold"); 
+        bool hasKey2 = KeyInventory.instance.HasKey("Silver"); 
+         if (!hasKey1 || !hasKey2) 
+        { 
+            GameGuide.instance.ShowText("Find the key"); 
+        } 
+        else 
+        { 
+      
+            GameManager.instance.ActivateFinalDoor(); 
+        } 
+    } 
+  
+    void OnTriggerEnter(Collider other) 
+    { 
+        if (other.CompareTag("Player")) 
+        { 
+            playerNear = true; 
+
+===== PAGE 57 =====
+  
+47 
+            hasShown = false; 
+        } 
+    } 
+  
+    void OnTriggerExit(Collider other) 
+    { 
+        if (other.CompareTag("Player")) 
+        { 
+            playerNear = false; 
+            hasShown = false; 
+        } 
+    } 
+ 
+Assets/Scripts/RoomLightController.cs 
+using UnityEngine; 
+  
+public class RoomLightController : MonoBehaviour 
+{ 
+    private Light[] roomLights; 
+  
+    [Header("Exclude (Intel Room Lights)")] 
+    public Light[] excludedLights; 
+  
+    void Start() 
+    { 
+        roomLights = GetComponentsInChildren<Light>(); 
+    } 
+  
+    public void TurnOffLights() 
+    { 
+        foreach (Light l in roomLights) 
+            l.enabled = false; 
+
+===== PAGE 58 =====
+  
+48 
+    } 
+  
+    public void TurnOnLights() 
+    { 
+        foreach (Light l in roomLights) 
+            l.enabled = true; 
+    } 
+  
+    public void TurnOffLightsExceptIntel() 
+    { 
+        foreach (Light l in roomLights) 
+        { 
+            if (IsExcluded(l)) continue; 
+            l.enabled = false; 
+        } 
+    } 
+  
+    public bool AreLightsOff() 
+    { 
+        foreach (Light l in roomLights) 
+        { 
+            if (IsExcluded(l)) continue; 
+  
+            if (l.enabled) 
+                return false; 
+        } 
+        return true; 
+    } 
+  
+    bool IsExcluded(Light l) 
+    { 
+
+===== PAGE 59 =====
+  
+49 
+        foreach (Light ex in excludedLights) 
+        { 
+            if (l == ex) 
+                return true; 
+        } 
+        return false; 
+    } 
+} 
+  
+
+===== PAGE 60 =====
+  
+50 
+Assets/Scripts/FinalDoorController.cs 
+using UnityEngine; 
+  
+public class FinalDoorController : MonoBehaviour 
+{ 
+    public Transform door; 
+  
+    public float openHeight = 3f; 
+    public float speed = 2f; 
+  
+    public string key1 = "Gold"; 
+    public string key2 = "Silver"; 
+  
+    public Light doorLight; 
+  
+    private bool playerNear = false; 
+    private bool isOpen = false; 
+    private bool hasShown = false; 
+  
+    private Vector3 closedPos; 
+    private Vector3 openPos; 
+  
+    void Start() 
+    { 
+        closedPos = door.localPosition; 
+        openPos = closedPos + new Vector3(0, openHeight, 0); 
+  
+        if (doorLight != null) 
+            doorLight.enabled = false; 
+    } 
+  
+    void Update() 
+    { 
+
+===== PAGE 61 =====
+  
+51 
+        if (!GameManager.instance.finalDoorActivated) 
+        { 
+            if (doorLight != null) 
+                doorLight.enabled = false; 
+            return; 
+        } 
+         if (doorLight != null) 
+            doorLight.enabled = true; 
+  
+        if (playerNear && !hasShown) 
+        { 
+            GameGuide.instance.ShowText("Room to next door"); 
+            hasShown = true; 
+        } 
+  
+        if (!playerNear) return; 
+  
+        if (Input.GetKeyDown(KeyCode.E)) 
+        { 
+            bool hasKey1 = KeyInventory.instance.HasKey(key1); 
+            bool hasKey2 = KeyInventory.instance.HasKey(key2); 
+  
+            if (!hasKey1 || !hasKey2) 
+            { 
+                GameGuide.instance.ShowText("Need 2 keys"); 
+                return; 
+            } 
+  
+            isOpen = !isOpen; 
+  
+            if (isOpen) 
+                GameGuide.instance.ShowText("Door Opened"); 
+
+===== PAGE 62 =====
+  
+52 
+            else 
+                GameGuide.instance.ShowText("Door Closed"); 
+        } 
+  
+        if (isOpen) 
+            door.localPosition = Vector3.Lerp(door.localPosition, openPos, Time.deltaTime * 
+speed); 
+        else 
+            door.localPosition = Vector3.Lerp(door.localPosition, closedPos, Time.deltaTime * 
+speed); 
+    } 
+  
+    void OnTriggerEnter(Collider other) 
+    { 
+        if (other.CompareTag("Player")) 
+        { 
+            playerNear = true; 
+            hasShown = false; 
+        } 
+    } 
+  
+    void OnTriggerExit(Collider other) 
+    { 
+        if (other.CompareTag("Player")) 
+        { 
+            playerNear = false; 
+            hasShown = false; 
+        }  
+
+===== PAGE 63 =====
+  
+53 
+Assets/Scripts/EnemyAI.cs 
+class EnemyAI 
+{ 
+    enum EnemyState { Patrol, Chase, Attack } 
+ 
+    object player; 
+    object eyePoint; 
+    object agent; 
+ 
+    object[] patrolPoints; 
+ 
+    float viewDistance; 
+    float viewAngle; 
+    float attackRange; 
+    float damage; 
+ 
+    float patrolSpeed; 
+    float chaseSpeed; 
+ 
+    int currentPoint = 0; 
+    float waitTimer; 
+    float lastAttackTime; 
+ 
+    bool wasSeeingPlayer = false; 
+ 
+    EnemyState state; 
+ 
+    void Start() 
+    { 
+        state = Patrol; 
+
+===== PAGE 64 =====
+  
+54 
+        agent.speed = patrolSpeed; 
+ 
+        if (patrolPoints.length > 0) 
+            agent.destination = patrolPoints[currentPoint].position; 
+    } 
+ 
+    void Update() 
+    { 
+        bool canSee = CanSeePlayer(); 
+ 
+        wasSeeingPlayer = canSee; 
+ 
+        switch (state) 
+        { 
+            case Patrol: 
+                PatrolMove(); 
+                if (canSee) 
+                { 
+                    state = Chase; 
+                    agent.speed = chaseSpeed; 
+                } 
+                break; 
+ 
+            case Chase: 
+                agent.destination = player.position; 
+ 
+                if (!canSee) 
+                { 
+                    state = Patrol; 
+                    agent.speed = patrolSpeed; 
+
+===== PAGE 65 =====
+  
+55 
+                } 
+ 
+                if (DistanceToPlayer() <= attackRange) 
+                    state = Attack; 
+                break; 
+ 
+            case Attack: 
+                if (DistanceToPlayer() > attackRange) 
+                    state = Chase; 
+ 
+                if (TimeNow() >= lastAttackTime) 
+                { 
+                    DealDamage(damage); 
+                    lastAttackTime = TimeNow(); 
+                } 
+                break; 
+        } 
+    } 
+}using UnityEngine; 
+  
+public class EnemyVision : MonoBehaviour 
+{ 
+    public float viewDistance = 15f; 
+    public float viewAngle = 120f; 
+  
+    public Transform player; 
+    public Transform eyePoint; 
+  
+    public bool canSeePlayer;  
+  
+    void Update() 
+
+===== PAGE 66 =====
+  
+56 
+    { 
+        if (player == null || eyePoint == null) return; 
+  
+        Vector3 direction = player.position - eyePoint.position; 
+        float distance = direction.magnitude; 
+  
+        canSeePlayer = false; 
+  
+        if (distance <= viewDistance) 
+        { 
+            float angle = Vector3.Angle(transform.forward, direction); 
+  
+            if (angle <= viewAngle / 2) 
+            { 
+                RaycastHit hit; 
+  
+                if (Physics.Raycast(eyePoint.position, direction.normalized, out hit, viewDistance)) 
+                { 
+                    if (hit.collider.transform == player) 
+                    { 
+                        canSeePlayer = true; 
+                    } 
+                } 
+            } 
+        } 
+    } 
+} 
+  
+
+===== PAGE 67 =====
+  
+57 
+Assets/Scripts/EnemyPatrol.cs 
+using UnityEngine; 
+using UnityEngine.AI; 
+  
+public class EnemyPatrol : MonoBehaviour 
+{ 
+    public Transform[] patrolPoints; 
+  
+    public Transform player; 
+    public EnemyVision vision; 
+  
+    private NavMeshAgent agent; 
+    private int currentPoint = 0; 
+  
+    
+    private float lastSeenTime; 
+    public float memoryTime = 4f 
+    private float detectTimer = 0f; 
+    public float detectionDelay = 0.2f; 
+  
+    private Vector3 lastKnownPosition; 
+     private float chaseCooldown = 0.3f; 
+    private float lastChaseEndTime; 
+  
+    private bool isChasing = false; 
+  
+    void Start() 
+    { 
+        agent = GetComponent<NavMeshAgent>(); 
+  
+        if (patrolPoints.Length > 0) 
+        { 
+            agent.destination = patrolPoints[currentPoint].position; 
+
+===== PAGE 68 =====
+  
+58 
+        } 
+    } 
+  
+    void Update() 
+    { 
+        if (Time.time - lastChaseEndTime < chaseCooldown) 
+        { 
+            Patrol(); 
+            return; 
+        } 
+  
+        if (vision != null && vision.canSeePlayer) 
+        { 
+            detectTimer += Time.deltaTime; 
+  
+            if (detectTimer >= detectionDelay) 
+            { 
+                isChasing = true; 
+                lastSeenTime = Time.time; 
+                lastKnownPosition = player.position; 
+  
+                agent.destination = lastKnownPosition; 
+                return; 
+            } 
+        } 
+        else 
+        { 
+            detectTimer = 0f; 
+        } 
+  
+        if (isChasing && Time.time - lastSeenTime < memoryTime) 
+
+===== PAGE 69 =====
+  
+59 
+        { 
+            agent.destination = lastKnownPosition; 
+            return; 
+        } 
+         if (isChasing) 
+        { 
+            isChasing = false; 
+            lastChaseEndTime = Time.time; 
+        } 
+         Patrol(); 
+    } 
+  
+    void Patrol() 
+    { 
+        if (!agent.pathPending && agent.remainingDistance < 0.5f) 
+        { 
+            if (patrolPoints.Length == 0) return; 
+  
+            currentPoint = (currentPoint + 1) % patrolPoints.Length; 
+            agent.destination = patrolPoints[currentPoint].position; 
+        } 
+    } 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 70 =====
+  
+60 
+ 
+Assets/Scripts/PlayerHealth.cs 
+using UnityEngine; 
+ 
+public class PlayerHealth : MonoBehaviour 
+{ 
+    public float health = 100f; 
+ 
+    public HealthBarUI healthUI; 
+ 
+    void Start() 
+    { 
+        healthUI.SetMaxHealth(health); 
+    } 
+ 
+    public void TakeDamage(float damage) 
+    { 
+        health -= damage; 
+ 
+        healthUI.SetHealth(health); 
+ 
+        if (health <= 0) 
+        { 
+            if (GameManager.instance != null) 
+                GameManager.instance.GameOver(); 
+        } 
+    } 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+
+===== PAGE 71 =====
+  
+61 
+ACHIEVEMENTS 
+ Designed a game concept with a clear stealth-oriented identity in which environmental 
+state and room conditions shape player progression. 
+ Implemented a multi-room Unity prototype using modular C# scripts to support 
+exploration, progression, and mission flow. 
+ Created a staged objective structure that connects infiltration, restricted access, 
+environmental interaction, and final intel retrieval. 
+ Integrated player movement, UI guidance, health, enemy presence, and environmental 
+interaction into a single playable stealth-exploration flow. 
+ Documented the project in a professional engineering style with screenshots, tables, 
+validation results, and source-code appendices. 
+ Established a foundation for future expansion into a larger puzzle, stealth, or narrative 
+exploration game. 
+Collectively, these achievements show that the project is more than a technical experiment. It 
+is a coherent game development case study that demonstrates design thinking, implementation 
+discipline, and clear documentation practice. 
+ 
